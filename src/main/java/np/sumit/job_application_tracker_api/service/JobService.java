@@ -73,12 +73,10 @@ public class JobService {
                                 "Job with id " + id + " does not exist"
                         )
                 );
-        System.out.println("Before: " + job.getTitle());
 
         if(updateJobRequest.getTitle() != null) {
             job.setTitle(updateJobRequest.getTitle());
         }
-        System.out.println("Before: " + job.getTitle());
 
         if(updateJobRequest.getLocation() != null) {
             job.setLocation(updateJobRequest.getLocation());

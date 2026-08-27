@@ -1,7 +1,6 @@
 package np.sumit.job_application_tracker_api.mapper;
 
 import np.sumit.job_application_tracker_api.dto.request.AddJobRequest;
-import np.sumit.job_application_tracker_api.dto.request.CreateJobRequest;
 import np.sumit.job_application_tracker_api.dto.response.JobResponse;
 import np.sumit.job_application_tracker_api.dto.response.JobSummaryResponse;
 import np.sumit.job_application_tracker_api.entity.Company;

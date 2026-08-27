@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import np.sumit.job_application_tracker_api.mapper.CompanyMapper;
 
 import java.math.BigDecimal;
 

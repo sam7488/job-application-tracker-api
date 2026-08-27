@@ -2,7 +2,7 @@ package np.sumit.job_application_tracker_api.mapper;
 
 import np.sumit.job_application_tracker_api.dto.request.CreateJobApplicationRequest;
 import np.sumit.job_application_tracker_api.dto.response.JobApplicationResponse;
-import np.sumit.job_application_tracker_api.entity.JobApplication;
+import np.sumit.job_application_tracker_api.entity.*;
 import org.springframework.stereotype.Component;
 
 

@@ -13,12 +13,12 @@ import np.sumit.job_application_tracker_api.mapper.JobApplicationMapper;
 import np.sumit.job_application_tracker_api.repository.JobApplicationRepository;
 import np.sumit.job_application_tracker_api.repository.JobRepository;
 import np.sumit.job_application_tracker_api.security.CurrentUserService;
+import np.sumit.job_application_tracker_api.specification.JobApplicationSpecification;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
 
 @Service
 public class JobApplicationService {
@@ -72,156 +72,22 @@ public class JobApplicationService {
         return jobApplicationMapper.toResponse(jobApplication);
     }
 
-    public List<JobApplicationResponse> getJobApplications(
+    public Page<JobApplicationResponse> getJobApplications(
             JobApplicationFilter filter,
             Pageable pageable
     ) {
         User currentUser = currentUserService.getCurrentUser();
 
-        Page<JobApplication> jobApplications;
+        Specification<JobApplication> specs =
+                JobApplicationSpecification.belongsToUser(currentUser)
+                        .and(JobApplicationSpecification.addFilters(filter));
 
-        if (filter.getCompanyName() != null &&
-                !filter.getCompanyName().isBlank()
-        ) {
-            jobApplications =
-                    jobApplicationRepository
-                            .findByUserAndJobCompanyNameContainingIgnoreCase(
-                                    currentUser,
-                                    filter.getCompanyName(),
-                                    pageable
-                            );
+        Page<JobApplication> jobApplications = jobApplicationRepository
+                .findAll(specs, pageable);
 
-        } else if (filter.getJobTitle() != null &&
-                !filter.getJobTitle().isBlank()
-        ) {
-            jobApplications =
-                    jobApplicationRepository
-                            .findByUserAndJobTitleContainingIgnoreCase(
-                                    currentUser,
-                                    filter.getJobTitle(),
-                                    pageable
-                            );
-
-        }
-        else if (filter.getStatus() != null) {
-            jobApplications =
-                    jobApplicationRepository
-                            .findByUserAndStatus(
-                                    currentUser,
-                                    filter.getStatus(),
-                                    pageable
-                            );
-
-        }
-        else if (filter.getApplicationDateFrom() != null &&
-                filter.getApplicationDateTo() != null
-        ) {
-            jobApplications =
-                    jobApplicationRepository
-                            .findByUserAndApplicationDateGreaterThanEqualAndApplicationDateLessThanEqual(
-                                    currentUser,
-                                    filter.getApplicationDateFrom(),
-                                    filter.getApplicationDateTo(),
-                                    pageable
-                            );
-
-        }
-        else if (filter.getApplicationDateFrom() != null) {
-            jobApplications =
-                    jobApplicationRepository
-                            .findByUserAndApplicationDateGreaterThanEqual(
-                                    currentUser,
-                                    filter.getApplicationDateFrom(),
-                                    pageable
-                            );
-
-        }
-        else if (filter.getApplicationDateTo() != null) {
-            jobApplications =
-                    jobApplicationRepository
-                            .findByUserAndApplicationDateLessThanEqual(
-                                    currentUser,
-                                    filter.getApplicationDateTo(),
-                                    pageable
-                            );
-
-        }
-        else if (filter.getEmploymentType() != null) {
-            jobApplications =
-                    jobApplicationRepository
-                            .findByUserAndJobEmploymentType(
-                                    currentUser,
-                                    filter.getEmploymentType(),
-                                    pageable
-                            );
-
-        }
-        else if (filter.getWorkMode() != null) {
-            jobApplications =
-                    jobApplicationRepository
-                            .findByUserAndJobWorkMode(
-                                    currentUser,
-                                    filter.getWorkMode(),
-                                    pageable
-                            );
-
-        }
-        else if (filter.getLocation() != null &&
-                !filter.getLocation().isBlank()
-        ) {
-
-            jobApplications =
-                    jobApplicationRepository
-                            .findByUserAndJobLocationContainingIgnoreCase(
-                                    currentUser,
-                                    filter.getLocation(),
-                                    pageable
-                            );
-
-        }
-        else if (filter.getMinSalary() != null &&
-                filter.getMaxSalary() != null) {
-
-            jobApplications =
-                    jobApplicationRepository
-                            .findByUserAndJobSalaryBetween(
-                                    currentUser,
-                                    filter.getMinSalary(),
-                                    filter.getMaxSalary(),
-                                    pageable
-                            );
-
-        }
-        else if (filter.getMinSalary() != null) {
-            jobApplications =
-                    jobApplicationRepository
-                            .findByUserAndJobSalaryGreaterThanEqual(
-                                    currentUser,
-                                    filter.getMinSalary(),
-                                    pageable
-                            );
-        }
-        else if (filter.getMaxSalary() != null) {
-
-            jobApplications =
-                    jobApplicationRepository
-                            .findByUserAndJobSalaryLessThanEqual(
-                                    currentUser,
-                                    filter.getMaxSalary(),
-                                    pageable
-                            );
-
-        }
-        else {
-            jobApplications =
-                    jobApplicationRepository
-                            .findByUser(currentUser, pageable);
-        }
-
-
-        return jobApplications.stream().map(
+        return jobApplications.map(
                 jobApplicationMapper::toResponse
-        ).toList();
+        );
     }
 
     @Transactional

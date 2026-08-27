@@ -1,9 +1,7 @@
 package np.sumit.job_application_tracker_api.service;
 
-import jakarta.validation.Valid;
 import np.sumit.job_application_tracker_api.dto.request.AddJobRequest;
 import np.sumit.job_application_tracker_api.dto.request.CreateCompanyRequest;
-import np.sumit.job_application_tracker_api.dto.request.CreateJobRequest;
 import np.sumit.job_application_tracker_api.dto.request.UpdateCompanyRequest;
 import np.sumit.job_application_tracker_api.dto.response.CompanyDetailsResponse;
 import np.sumit.job_application_tracker_api.dto.response.CompanyResponse;
