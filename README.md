@@ -46,9 +46,15 @@ A backend REST API for managing and tracking job applications. The project was b
   - Uses Spring Data `Pageable`
   - Supports page, size, and sorting together:
     `?page=0&size=10&sort=salary,desc`
+- **JPQL**
+  - Query for statistics of job Application
+  - Uses JPQL for total application count
+  - Uses JPQL for Applications count by status, company, work-mode, employment-type
 
 ### Current Status
 
 The project currently has complete CRUD operations, authentication, security, filtering, sorting, and pagination.
 
 Filtering was initially implemented using Spring Data JPA derived queries and later refactored to **JPA Specifications** to support dynamic combinations of optional filters in a cleaner and more maintainable way.
+
+Added Job Application statistics such as total application count, application count by status, company etc using JPQL.

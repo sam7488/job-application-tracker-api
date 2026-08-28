@@ -4,13 +4,15 @@ import jakarta.validation.Valid;
 import np.sumit.job_application_tracker_api.dto.request.CreateJobApplicationRequest;
 import np.sumit.job_application_tracker_api.dto.request.JobApplicationFilter;
 import np.sumit.job_application_tracker_api.dto.request.UpdateJobApplicationRequest;
-import np.sumit.job_application_tracker_api.dto.response.JobApplicationResponse;
+import np.sumit.job_application_tracker_api.dto.response.*;
 import np.sumit.job_application_tracker_api.service.JobApplicationService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 
 @RestController
@@ -45,6 +47,55 @@ public class JobApplicationController {
         Page<JobApplicationResponse> response =
                 jobApplicationService.getJobApplications(filter, pageable);
         return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/statistics")
+    public ResponseEntity<JobApplicationStatisticsResponse> getStatistics() {
+
+        return ResponseEntity
+                .ok(jobApplicationService.getStatistics());
+    }
+
+    @GetMapping("/statistics/total")
+    public ResponseEntity<Long> getTotalApplications() {
+
+        return ResponseEntity
+                .ok(jobApplicationService.getTotalApplication());
+    }
+
+    @GetMapping("/statistics/status")
+    public ResponseEntity<List<StatusCountResponse>> getApplicationCountsByStatus() {
+
+        return ResponseEntity
+                .ok(jobApplicationService.getApplicationCountsByStatus());
+    }
+
+    @GetMapping("/statistics/company")
+    public ResponseEntity<List<CompanyCountResponse>> getApplicationCountsByCompany() {
+
+        return ResponseEntity
+                .ok(jobApplicationService.getApplicationCountsByCompany());
+    }
+
+    @GetMapping("/statistics/work-mode")
+    public ResponseEntity<List<WorkModeCountResponse>> getApplicationCountsByWorkMode() {
+
+        return ResponseEntity
+                .ok(jobApplicationService.getApplicationCountsByWorkMode());
+    }
+
+    @GetMapping("/statistics/employment-type")
+    public ResponseEntity<List<EmploymentTypeCountResponse>> getApplicationCountsByEmploymentType() {
+
+        return ResponseEntity
+                .ok(jobApplicationService.getApplicationCountsByEmploymentType());
+    }
+
+    @GetMapping("/statistics/success-rate")
+    public ResponseEntity<String> getSuccessRateApplications() {
+
+        return ResponseEntity
+                .ok(jobApplicationService.getSuccessRateApplications());
     }
 
     @PutMapping

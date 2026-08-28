@@ -3,7 +3,7 @@ package np.sumit.job_application_tracker_api.service;
 import np.sumit.job_application_tracker_api.dto.request.CreateJobApplicationRequest;
 import np.sumit.job_application_tracker_api.dto.request.JobApplicationFilter;
 import np.sumit.job_application_tracker_api.dto.request.UpdateJobApplicationRequest;
-import np.sumit.job_application_tracker_api.dto.response.JobApplicationResponse;
+import np.sumit.job_application_tracker_api.dto.response.*;
 import np.sumit.job_application_tracker_api.entity.Job;
 import np.sumit.job_application_tracker_api.entity.JobApplication;
 import np.sumit.job_application_tracker_api.entity.User;
@@ -19,6 +19,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 public class JobApplicationService {
@@ -136,5 +138,53 @@ public class JobApplicationService {
                 );
 
         jobApplicationRepository.delete(jobApplication);
+    }
+
+    public JobApplicationStatisticsResponse getStatistics() {
+        User currentUser = currentUserService.getCurrentUser();
+
+        return new JobApplicationStatisticsResponse(
+                jobApplicationRepository.countTotalApplicationsByUser(currentUser),
+                jobApplicationRepository.countApplicationsByCompany(currentUser),
+                jobApplicationRepository.countApplicationsByStatus(currentUser),
+                jobApplicationRepository.countApplicationsByEmploymentType(currentUser),
+                jobApplicationRepository.countApplicationsByWorkMode(currentUser)
+        );
+    }
+
+    public long getTotalApplication() {
+        User currentUser = currentUserService.getCurrentUser();
+
+        return jobApplicationRepository.countTotalApplicationsByUser(currentUser);
+    }
+
+    public List<StatusCountResponse> getApplicationCountsByStatus() {
+        User currentUser = currentUserService.getCurrentUser();
+
+        return jobApplicationRepository.countApplicationsByStatus(currentUser);
+    }
+
+    public List<CompanyCountResponse> getApplicationCountsByCompany() {
+        User currentUser = currentUserService.getCurrentUser();
+
+        return jobApplicationRepository.countApplicationsByCompany(currentUser);
+    }
+
+    public List<WorkModeCountResponse> getApplicationCountsByWorkMode() {
+        User currentUser = currentUserService.getCurrentUser();
+
+        return jobApplicationRepository.countApplicationsByWorkMode(currentUser);
+    }
+
+    public List<EmploymentTypeCountResponse> getApplicationCountsByEmploymentType() {
+        User currentUser = currentUserService.getCurrentUser();
+
+        return jobApplicationRepository.countApplicationsByEmploymentType(currentUser);
+    }
+
+    public String getSuccessRateApplications() {
+        User currentUser = currentUserService.getCurrentUser();
+
+        return jobApplicationRepository.calculateSuccessRate(currentUser) + " %";
     }
 }
