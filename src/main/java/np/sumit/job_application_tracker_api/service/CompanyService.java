@@ -70,18 +70,18 @@ public class CompanyService {
 
     @Transactional
     public CompanyResponse updateCompany(Long id, UpdateCompanyRequest req) {
+        if(companyRepository.existsByName(req.getName())){
+            throw new CompanyNameAlreadyExistsException(
+                    "Company with name " + req.getName() + " already exists"
+            );
+        }
+
         Company company = companyRepository.findById(id)
                 .orElseThrow(
                         () -> new CompanyNotFoundException(
                                 "Company with id " + id + " does not exist"
                         )
                 );
-
-        if(company.getName().equals(req.getName())) {
-            throw new CompanyNameAlreadyExistsException(
-                    "Company with name " + req.getName() + " already exists"
-            );
-        }
 
         company.setName(req.getName());
         return companyMapper.toResponse(company);

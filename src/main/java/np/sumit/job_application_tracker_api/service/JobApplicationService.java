@@ -43,17 +43,17 @@ public class JobApplicationService {
 
     @Transactional
     public JobApplicationResponse createJobApplication(CreateJobApplicationRequest request) {
-        User currentUser = currentUserService.getCurrentUser();
-
-        JobApplication jobApplication =jobApplicationMapper.toEntity(request);
-        jobApplication.setUser(currentUser);
-
         Job job = jobRepository.findById(request.getJobId())
                         .orElseThrow(
                                 () -> new JobNotFoundException(
                                         "Job with id " + request.getJobId() + " not found"
                                 )
                         );
+
+        User currentUser = currentUserService.getCurrentUser();
+
+        JobApplication jobApplication =jobApplicationMapper.toEntity(request);
+        jobApplication.setUser(currentUser);
 
         jobApplication.setJob(job);
 
@@ -68,7 +68,7 @@ public class JobApplicationService {
 
         JobApplication jobApplication = jobApplicationRepository.findByIdAndUser(id, currentUser)
                 .orElseThrow(
-                        () -> new JobNotFoundException("Job with id " + id + " not found")
+                        () -> new JobApplicationNotFoundException("Job Application with id " + id + " not found")
                 );
 
         return jobApplicationMapper.toResponse(jobApplication);
