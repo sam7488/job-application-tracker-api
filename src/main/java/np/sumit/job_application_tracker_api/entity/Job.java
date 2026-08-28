@@ -1,6 +1,7 @@
 package np.sumit.job_application_tracker_api.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.PositiveOrZero;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -23,6 +24,7 @@ public class Job {
     @Column(nullable = false)
     private String location;
 
+    @PositiveOrZero
     private BigDecimal salary;
 
     @Column(nullable = false)
@@ -34,6 +36,6 @@ public class Job {
     private WorkMode workMode;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "company_id")
+    @JoinColumn(name = "company_id", nullable = false)
     private Company company;
 }

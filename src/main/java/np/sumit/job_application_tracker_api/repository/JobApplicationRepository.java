@@ -39,6 +39,7 @@ public interface JobApplicationRepository extends
         FROM JobApplication ja
         WHERE ja.user = :user
         GROUP BY ja.status
+        ORDER BY COUNT(ja) DESC
         """
     )
     List<StatusCountResponse> countApplicationsByStatus(@Param("user") User user);
@@ -46,7 +47,7 @@ public interface JobApplicationRepository extends
     @Query("""
         SELECT new np.sumit.job_application_tracker_api.dto.response.CompanyCountResponse(
             c.name,
-            COUNT(c)
+            COUNT(ja)
         )
         FROM JobApplication ja
         JOIN ja.job j
