@@ -64,7 +64,7 @@ public class SecurityConfig {
                                                 "/api/users/signup",
                                                 "/auth/login"
                                         ).permitAll()
-                                        .requestMatchers("/api/users/**")
+                                        .requestMatchers("/api/users/**", "/api/companies/**")
                                         .hasRole("ADMIN")
 
                                         .anyRequest().authenticated()

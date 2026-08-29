@@ -1,6 +1,6 @@
 # Job Application Tracker
 
-A backend REST API for managing and tracking job applications. The project was built to practice building a complete Spring Boot application with authentication, authorization, CRUD operations, and dynamic database querying.
+A backend REST API for managing and tracking job applications. This project was built to practice developing a complete Spring Boot application with authentication, authorization, CRUD operations, dynamic querying, statistics, and automated testing.
 
 ## Features
 
@@ -10,8 +10,6 @@ A backend REST API for managing and tracking job applications. The project was b
   * Jobs
   * Companies
   * User management (admin)
-
-
 
 * **Authentication & Security**
 
@@ -45,6 +43,7 @@ A backend REST API for managing and tracking job applications. The project was b
   * Uses **Spring Data JPA Specifications**
   * Optional filters can be combined dynamically
   * Supports filtering across related entities such as `Job` and `Company`
+  * Avoids maintaining separate repository queries for different filter combinations
 
 * **Sorting & Pagination**
 
@@ -66,29 +65,79 @@ A backend REST API for managing and tracking job applications. The project was b
   * Application count by work mode
   * Application count by employment type
   * Average salary of applied jobs
-  * Implemented using **JPQL aggregation queries**
+  * Success rate
 
-* **Testing**
+Statistics are implemented using JPQL aggregation queries with joins, grouping, counting, and aggregation functions.
 
-  * Service-layer unit tests using Mockito
-  * Repository integration tests using `@DataJpaTest`
-  * JPQL queries tested against an embedded test database
-  * Controller tests using MockMvc
-  * Validation and security behavior tested
-  * Successful and failure scenarios covered
-  * Repository query results, filtering, aggregation, and statistics tested
+### Testing
 
+The project includes tests across the main application layers.
+
+#### Repository Integration Tests
+
+* Uses @DataJpaTest
+* Tests JPQL queries against an H2 test database
+* Verifies aggregation queries and their actual database results
+* Tests application statistics such as counts by status, company, work mode, and employment type
+* Tests filtering and specification-based queries
+* Verifies pagination and query behavior
+
+#### Service Unit Tests
+
+* Uses JUnit 5 and Mockito
+* Tests business logic independently from the database
+* Mocks repository and dependent services
+* Covers successful operations and expected failure scenarios
+* Tests user-specific application access and business rules
+
+#### Controller Tests
+
+* Uses MockMvc to test REST endpoints
+* Verifies HTTP status codes and JSON response bodies
+* Tests request validation and invalid input handling
+* Verifies that the correct service methods are called
+* Tests path variables, request parameters, request bodies, pagination, and filtering
+* Tests successful and failure scenarios at the HTTP layer
+* Uses Spring Security test support to verify access to protected endpoints
+
+The tests are separated by responsibility:
+
+```text
+Controller Tests
+       ↓
+HTTP requests, validation, responses, security
+       ↓
+Service Tests
+       ↓
+Business logic
+       ↓
+Repository Integration Tests
+       ↓
+JPQL, Specifications, database behavior
+```
 
 ## Current Status
 
-The project is complete with CRUD operations, JWT authentication, role-based authorization, validation, exception handling, dynamic filtering, sorting, pagination, application statistics, and automated tests.
+The project is complete with:
 
-Filtering was initially implemented using Spring Data JPA derived queries and later refactored to **JPA Specifications**. This allows multiple optional filters to be combined dynamically without maintaining separate queries for every possible filter combination.
+* CRUD operations
+* JWT authentication
+* Role-based authorization
+* Request validation
+* Global exception handling
+* Dynamic filtering using JPA Specifications
+* Sorting and pagination
+* Application statistics
+* JPQL aggregation queries
+* Repository integration tests
+* Service-layer unit tests
+* Controller tests using MockMvc
 
-Application statistics are implemented using **JPQL** with joins, grouping, counting, and aggregation. Repository integration tests verify these queries against a test database, while service-layer tests use Mockito to isolate and test business logic.
+Filtering was initially implemented using Spring Data JPA derived queries and later refactored to JPA Specifications. This allows multiple optional filters to be combined dynamically without maintaining separate queries for every possible filter combination.
 
-Controller endpoints are tested using **MockMvc**, including validation, authentication, authorization, and both successful and failure scenarios.
+Application statistics are implemented using JPQL with joins, grouping, counting, and aggregation. Repository integration tests verify that these queries produce the expected results against the test database, while service tests isolate and verify business logic using Mockito.
 
+Controller endpoints are tested using MockMvc, ensuring that request mappings, validation, parameters, responses, and service interactions behave as expected.
 
 ## Tech Stack
 
@@ -103,4 +152,3 @@ Controller endpoints are tested using **MockMvc**, including validation, authent
 * JUnit 5
 * Mockito
 * MockMvc
-
